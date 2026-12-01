@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 20px 16px;
+  background-color: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+}
+
+.trang-tin {
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.dau-trang {
+  padding: 18px 24px;
+  border-bottom: 2px solid #1668C1;
+}
+
+.dau-trang h1 {
+  margin: 0;
+  color: #1668C1;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.than-trang {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+}
+
+.menu-trai {
+  background-color: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  padding: 18px 16px;
+}
+
+.menu-trai h2 {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.menu-trai ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-trai li {
+  margin-bottom: 10px;
+}
+
+.menu-trai a {
+  color: #1668C1;
+  text-decoration: none;
+  font-size: 14.5px;
+}
+
+.menu-trai a:hover {
+  text-decoration: underline;
+}
+
+.noi-dung {
+  padding: 20px 24px;
+}
+
+.chuyen-muc {
+  margin-bottom: 24px;
+}
+
+.chuyen-muc:last-child {
+  margin-bottom: 0;
+}
+
+.thanh-chuyen-muc {
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  background-color: #1668C1;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.bai-tin {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 18px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.bai-tin.khong-anh {
+  grid-template-columns: 1fr;
+}
+
+.bai-tin h3 {
+  margin: 0 0 6px;
+  color: #1668C1;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.bai-tin p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.bai-tin img {
+  width: 140px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.ve-dau-trang {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.ve-dau-trang a {
+  color: #1668C1;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ve-dau-trang a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .than-trang {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-trai {
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .menu-trai ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .menu-trai li {
+    margin-bottom: 0;
+  }
+
+  .bai-tin {
+    grid-template-columns: 1fr;
+  }
+
+  .bai-tin img {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+  }
+}
