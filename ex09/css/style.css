@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eef2f7;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+}
+
+.the-cv {
+  width: 100%;
+  max-width: 860px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+}
+
+.cot-trai {
+  background: linear-gradient(180deg, #1565C0, #0d3f7a);
+  color: #ffffff;
+  padding: 36px 26px;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 18px;
+  background-color: #ffffff;
+  color: #1565C0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.cot-trai h1 {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.chuc-danh {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lien-he {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.cot-phai {
+  padding: 30px 34px;
+  background-color: #ffffff;
+}
+
+.muc-cv {
+  margin-bottom: 22px;
+}
+
+.muc-cv:last-child {
+  margin-bottom: 0;
+}
+
+.cot-phai h2 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  color: #1565C0;
+  font-size: 17px;
+  font-weight: bold;
+  border-bottom: 2px solid #e3ebf5;
+}
+
+.cot-phai p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.ds-ky-nang {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ds-ky-nang li {
+  background-color: #e3f0ff;
+  color: #0d3f7a;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.lien-ket a {
+  color: #1565C0;
+  text-decoration: underline;
+}
+
+.lien-ket a:hover {
+  color: #0d3f7a;
+}
+
+@media (max-width: 720px) {
+  .the-cv {
+    grid-template-columns: 1fr;
+  }
+
+  .cot-phai {
+    padding: 24px 20px;
+  }
+}
