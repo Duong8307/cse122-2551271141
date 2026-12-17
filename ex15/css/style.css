@@ -1,0 +1,122 @@
+:root {
+  --color-page-bg: #111827;
+  --color-text: #e5e7eb;
+  --color-screen-bg: #022c22;
+  --color-screen-text: #4ade80;
+  --color-key-bg: #25313f;
+  --color-operator: #0d6efd;
+  --color-clear: #dc2626;
+  --color-equals: #16a34a;
+  --color-focus: #93c5fd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+}
+
+.calculator {
+  width: min(100%, 1140px);
+  padding: clamp(24px, 5vw, 58px);
+  border-radius: 32px;
+  background-color: var(--color-page-bg);
+}
+
+.display {
+  min-height: clamp(150px, 22vw, 285px);
+  margin-bottom: clamp(24px, 4vw, 44px);
+  padding: clamp(24px, 4vw, 46px);
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: var(--color-screen-bg);
+  color: var(--color-screen-text);
+  text-align: right;
+}
+
+.expression {
+  min-height: 1.2em;
+  overflow: hidden;
+  opacity: 0.8;
+  font-size: clamp(1.3rem, 4vw, 2.8rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 2.4vw, 28px);
+}
+
+button {
+  min-height: clamp(64px, 12vw, 150px);
+  border: 0;
+  border-radius: 24px;
+  background-color: var(--color-key-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: clamp(1.5rem, 4.5vw, 3.5rem);
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.key-operator {
+  background-color: var(--color-operator);
+}
+
+.key-clear {
+  background-color: var(--color-clear);
+}
+
+.key-equals {
+  background-color: var(--color-equals);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+  .calculator {
+    border-radius: 0;
+  }
+
+  button {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #030712;
+    --color-key-bg: #1f2937;
+  }
+}

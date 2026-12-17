@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="form-card">
+    <h1>Đăng ký tài khoản</h1>
+    <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+    <form id="register-form" novalidate>
+      <div class="field-group">
+        <label for="full-name">Họ tên</label>
+        <input id="full-name" name="fullName" type="text" value="Nguyễn Văn An" autocomplete="name" aria-describedby="full-name-error">
+        <small id="full-name-error" class="field-message"></small>
+      </div>
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="an.nv@" autocomplete="email" aria-describedby="email-error">
+        <small id="email-error" class="field-message"></small>
+      </div>
+      <div class="field-group">
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" value="abc" autocomplete="new-password" aria-describedby="password-error">
+        <small id="password-error" class="field-message"></small>
+      </div>
+      <div class="field-group">
+        <label for="confirm-password">Xác nhận mật khẩu</label>
+        <input id="confirm-password" name="confirmPassword" type="password" value="abc" autocomplete="new-password" aria-describedby="confirm-password-error">
+        <small id="confirm-password-error" class="field-message"></small>
+      </div>
+      <button type="submit">Đăng ký</button>
+      <p id="form-result" class="form-result" aria-live="polite"></p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+:root {
+  --color-page-bg: #fff7ed;
+  --color-surface: #ffffff;
+  --color-text: #292524;
+  --color-muted: #6b7280;
+  --color-primary: #c2410c;
+  --color-border: #fed7aa;
+  --color-input-border: #d6d3d1;
+  --color-focus: rgba(253, 186, 116, 0.3);
+  --color-error: #dc2626;
+  --color-error-bg: #fff1f2;
+  --color-valid: #16a34a;
+  --color-white: #ffffff;
+  --color-shadow: rgba(124, 45, 18, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+}
+
+.form-card {
+  width: min(100%, 1250px);
+  padding: clamp(24px, 4.5vw, 58px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  box-shadow: 0 12px 35px var(--color-shadow);
+}
+
+h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.form-card > p {
+  margin: 8px 0 24px;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2.3vw, 1.55rem);
+}
+
+.field-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--color-input-border);
+  border-radius: 7px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: 1.3rem Arial, sans-serif;
+}
+
+input:focus {
+  outline: 3px solid var(--color-focus);
+}
+
+input.invalid {
+  border: 2px solid var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+input.valid {
+  border: 2px solid var(--color-valid);
+}
+
+.field-message {
+  display: block;
+  min-height: 1.3em;
+  margin-top: 6px;
+  color: var(--color-error);
+  font-size: 1.25rem;
+}
+
+.field-message.is-error {
+  color: var(--color-error);
+}
+
+.field-message.is-valid {
+  color: var(--color-valid);
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 7px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  cursor: pointer;
+  font: 1.3rem Arial, sans-serif;
+  font-weight: 700;
+}
+
+.form-result {
+  margin: 12px 0 0;
+  color: var(--color-valid);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+
+  .form-card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+  }
+
+  input {
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  .field-message {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-muted: #94a3b8;
+    --color-primary: #fb923c;
+    --color-border: #334155;
+    --color-input-border: #475569;
+    --color-error: #f87171;
+    --color-error-bg: #450a0a;
+    --color-valid: #4ade80;
+  }
+}
