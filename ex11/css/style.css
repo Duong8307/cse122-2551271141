@@ -1,4 +1,16 @@
-* {
+:root {
+  --color-page-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-title: #f8fafc;
+  --color-text: #e2e8f0;
+  --color-subtitle: #94a3b8;
+  --color-caption: #cbd5e1;
+  --color-shadow: rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -6,35 +18,35 @@ body {
   margin: 0;
   min-height: 100vh;
   padding: 36px 16px;
-  background-color: #0f172a;
+  background-color: var(--color-page-bg);
   font-family: Arial, Helvetica, sans-serif;
-  color: #e2e8f0;
+  color: var(--color-text);
 }
 
-.thu-vien {
+.gallery-page {
   max-width: 1000px;
   margin: 0 auto;
 }
 
-.dau-thu-vien {
+.gallery-header {
   text-align: center;
   margin-bottom: 28px;
 }
 
-.dau-thu-vien h1 {
+.gallery-header h1 {
   margin: 0 0 8px;
   font-size: 28px;
   font-weight: bold;
-  color: #f8fafc;
+  color: var(--color-title);
 }
 
-.dau-thu-vien p {
+.gallery-header p {
   margin: 0;
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--color-subtitle);
 }
 
-.luoi-anh {
+.photo-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
@@ -42,10 +54,10 @@ body {
 
 figure {
   margin: 0;
-  background-color: #1e293b;
+  background-color: var(--color-surface);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 24px var(--color-shadow);
   transition: transform 0.2s ease;
 }
 
@@ -63,17 +75,24 @@ figure img {
 figcaption {
   padding: 12px 14px;
   font-size: 13px;
-  color: #cbd5e1;
+  color: var(--color-caption);
 }
 
 @media (max-width: 780px) {
-  .luoi-anh {
+  .photo-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 500px) {
-  .luoi-anh {
+  .photo-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #020617;
+    --color-surface: #0f172a;
   }
 }

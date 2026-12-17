@@ -1,4 +1,23 @@
-* {
+:root {
+  --color-page-bg: #eef2f7;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-label: #334155;
+  --color-input-text: #0f172a;
+  --color-border: #cbd5e1;
+  --color-primary: #0f766e;
+  --color-primary-hover: #0d625b;
+  --color-focus-ring: rgba(15, 118, 110, 0.15);
+  --color-secondary-bg: #e2e8f0;
+  --color-secondary-hover: #cbd5e1;
+  --color-white: #ffffff;
+  --color-header-sub: rgba(255, 255, 255, 0.9);
+  --color-shadow: rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -9,101 +28,107 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #eef2f7;
+  background-color: var(--color-page-bg);
   font-family: Arial, Helvetica, sans-serif;
-  color: #1e293b;
+  color: var(--color-text);
 }
 
-.the-form {
+.page-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.form-card {
   width: 100%;
   max-width: 660px;
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 34px var(--color-shadow);
 }
 
-.dau-form {
-  background-color: #0f766e;
-  color: #ffffff;
+.form-header {
+  background-color: var(--color-primary);
+  color: var(--color-white);
   padding: 22px 28px;
 }
 
-.dau-form h1 {
+.form-header h1 {
   margin: 0 0 6px;
   font-size: 22px;
   font-weight: bold;
 }
 
-.dau-form p {
+.form-header p {
   margin: 0;
   font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-header-sub);
 }
 
-.noi-dung-form {
+.contact-form {
   padding: 24px 28px;
 }
 
-.dong-2-cot {
+.two-column-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-.nhom-nhap {
+.form-group {
   margin-bottom: 16px;
 }
 
-.nhom-nhap label {
+.form-group label {
   display: block;
   margin-bottom: 6px;
-  color: #334155;
+  color: var(--color-label);
   font-size: 13px;
   font-weight: 700;
 }
 
-.nhom-nhap input,
-.nhom-nhap select,
-.nhom-nhap textarea {
+.form-group input,
+.form-group select,
+.form-group textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   font-family: inherit;
   font-size: 14px;
-  color: #0f172a;
-  background-color: #ffffff;
+  color: var(--color-input-text);
+  background-color: var(--color-surface);
 }
 
-.nhom-nhap input:focus,
-.nhom-nhap select:focus,
-.nhom-nhap textarea:focus {
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
   outline: none;
-  border-color: #0f766e;
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
-.nhom-checkbox {
+.checkbox-group {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 4px 0 20px;
 }
 
-.nhom-checkbox label {
+.checkbox-group label {
   font-size: 13.5px;
-  color: #334155;
+  color: var(--color-label);
   cursor: pointer;
 }
 
-.nhom-nut {
+.button-group {
   display: flex;
   gap: 10px;
 }
 
-.nut-gui,
-.nut-nhap-lai {
+.btn-submit,
+.btn-reset {
   padding: 10px 20px;
   border: none;
   border-radius: 6px;
@@ -112,31 +137,44 @@ body {
   cursor: pointer;
 }
 
-.nut-gui {
-  background-color: #0f766e;
-  color: #ffffff;
+.btn-submit {
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
-.nut-gui:hover {
-  background-color: #0d625b;
+.btn-submit:hover {
+  background-color: var(--color-primary-hover);
 }
 
-.nut-nhap-lai {
-  background-color: #e2e8f0;
-  color: #1e293b;
+.btn-reset {
+  background-color: var(--color-secondary-bg);
+  color: var(--color-text);
 }
 
-.nut-nhap-lai:hover {
-  background-color: #cbd5e1;
+.btn-reset:hover {
+  background-color: var(--color-secondary-hover);
 }
 
 @media (max-width: 580px) {
-  .dong-2-cot {
+  .two-column-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .noi-dung-form {
+  .contact-form {
     padding: 20px 18px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0b1120;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-label: #cbd5e1;
+    --color-input-text: #f8fafc;
+    --color-border: #475569;
+    --color-secondary-bg: #334155;
+    --color-secondary-hover: #475569;
   }
 }

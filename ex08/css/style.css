@@ -1,4 +1,20 @@
-* {
+:root {
+  --color-page-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-sidebar-bg: #f8fafc;
+  --color-primary: #1668c1;
+  --color-text: #1e293b;
+  --color-text-muted: #334155;
+  --color-label: #64748b;
+  --color-border: #e2e8f0;
+  --color-dashed: #cbd5e1;
+  --color-white: #ffffff;
+  --color-shadow: rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -9,121 +25,122 @@ html {
 body {
   margin: 0;
   padding: 20px 16px;
-  background-color: #f1f5f9;
+  background-color: var(--color-page-bg);
   font-family: Arial, Helvetica, sans-serif;
-  color: #1e293b;
+  color: var(--color-text);
 }
 
-.trang-tin {
+.news-portal {
   max-width: 1000px;
   margin: 0 auto;
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 24px var(--color-shadow);
 }
 
-.dau-trang {
+.portal-header {
   padding: 18px 24px;
-  border-bottom: 2px solid #1668C1;
+  border-bottom: 2px solid var(--color-primary);
 }
 
-.dau-trang h1 {
+.portal-header h1 {
   margin: 0;
-  color: #1668C1;
+  color: var(--color-primary);
   font-size: 24px;
   font-weight: bold;
 }
 
-.than-trang {
+.portal-body {
   display: grid;
   grid-template-columns: 210px 1fr;
 }
 
-.menu-trai {
-  background-color: #f8fafc;
-  border-right: 1px solid #e2e8f0;
+.sidebar-nav {
+  background-color: var(--color-sidebar-bg);
+  border-right: 1px solid var(--color-border);
   padding: 18px 16px;
 }
 
-.menu-trai h2 {
+.sidebar-nav h2 {
   margin: 0 0 12px;
-  color: #64748b;
+  color: var(--color-label);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
+  text-transform: uppercase;
 }
 
-.menu-trai ul {
+.sidebar-nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.menu-trai li {
+.sidebar-nav li {
   margin-bottom: 10px;
 }
 
-.menu-trai a {
-  color: #1668C1;
+.sidebar-nav a {
+  color: var(--color-primary);
   text-decoration: none;
   font-size: 14.5px;
 }
 
-.menu-trai a:hover {
+.sidebar-nav a:hover {
   text-decoration: underline;
 }
 
-.noi-dung {
+.main-content {
   padding: 20px 24px;
 }
 
-.chuyen-muc {
+.category-section {
   margin-bottom: 24px;
 }
 
-.chuyen-muc:last-child {
+.category-section:last-child {
   margin-bottom: 0;
 }
 
-.thanh-chuyen-muc {
+.category-bar {
   margin: 0 0 14px;
   padding: 8px 14px;
-  background-color: #1668C1;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   font-size: 15px;
   font-weight: bold;
   border-radius: 4px;
 }
 
-.bai-tin {
+.news-item {
   display: grid;
   grid-template-columns: 1fr 140px;
   gap: 18px;
   align-items: start;
   padding: 12px 0;
-  border-bottom: 1px dashed #cbd5e1;
+  border-bottom: 1px dashed var(--color-dashed);
 }
 
-.bai-tin.khong-anh {
+.news-item.no-image {
   grid-template-columns: 1fr;
 }
 
-.bai-tin h3 {
+.news-item h3 {
   margin: 0 0 6px;
-  color: #1668C1;
+  color: var(--color-primary);
   font-size: 15px;
   font-weight: bold;
 }
 
-.bai-tin p {
+.news-item p {
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: #334155;
+  color: var(--color-text-muted);
 }
 
-.bai-tin img {
+.news-item img {
   width: 140px;
   height: 95px;
   object-fit: cover;
@@ -131,48 +148,63 @@ body {
   display: block;
 }
 
-.ve-dau-trang {
+.back-to-top {
   margin-top: 8px;
   text-align: right;
 }
 
-.ve-dau-trang a {
-  color: #1668C1;
+.back-to-top a {
+  color: var(--color-primary);
   font-size: 13px;
   text-decoration: none;
 }
 
-.ve-dau-trang a:hover {
+.back-to-top a:hover {
   text-decoration: underline;
 }
 
 @media (max-width: 720px) {
-  .than-trang {
+  .portal-body {
     grid-template-columns: 1fr;
   }
 
-  .menu-trai {
+  .sidebar-nav {
     border-right: none;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .menu-trai ul {
+  .sidebar-nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 16px;
   }
 
-  .menu-trai li {
+  .sidebar-nav li {
     margin-bottom: 0;
   }
 
-  .bai-tin {
+  .news-item {
     grid-template-columns: 1fr;
   }
 
-  .bai-tin img {
+  .news-item img {
     width: 100%;
     max-width: 220px;
     height: auto;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0b1120;
+    --color-surface: #1e293b;
+    --color-sidebar-bg: #162032;
+    --color-primary: #60a5fa;
+    --color-text: #f1f5f9;
+    --color-text-muted: #cbd5e1;
+    --color-label: #94a3b8;
+    --color-border: #334155;
+    --color-dashed: #475569;
+    --color-white: #0f172a;
   }
 }
