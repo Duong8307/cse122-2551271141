@@ -1,0 +1,140 @@
+:root {
+  --color-page-bg: #121719;
+  --color-text: #f1f5f5;
+  --color-frame-bg: #1c2226;
+  --color-frame-border: #384449;
+  --color-btn-bg: #232b30;
+  --color-btn-border: #465258;
+  --color-btn-text: #e9eeee;
+  --color-btn-active: #0d6efd;
+  --color-btn-active-border: #5da9ff;
+  --color-gold-start: #f8d568;
+  --color-gold-mid: #fff5c2;
+  --color-gold-end: #d6a322;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 36px 16px;
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+}
+
+.showcase {
+  width: min(1100px, 100%);
+  margin: auto;
+  text-align: center;
+}
+
+.photo-frame {
+  width: min(100%, 700px);
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto 36px;
+  padding: 18px 32px;
+  overflow: hidden;
+  border: 1px solid var(--color-frame-border);
+  border-radius: 12px;
+  background-color: var(--color-frame-bg);
+}
+
+.photo-frame img {
+  display: block;
+  width: min(100%, 360px);
+  height: 82px;
+  margin: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+}
+
+.photo-frame figcaption {
+  margin-top: 6px;
+  background: linear-gradient(90deg, var(--color-gold-start), var(--color-gold-mid), var(--color-gold-end));
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.effect-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.effect-controls button {
+  padding: 10px 18px;
+  border: 1px solid var(--color-btn-border);
+  border-radius: 7px;
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  cursor: pointer;
+  font: clamp(1rem, 1.8vw, 1.45rem) Arial, sans-serif;
+}
+
+.effect-controls button:hover,
+.effect-controls button.active {
+  border-color: var(--color-btn-active-border);
+  background-color: var(--color-btn-active);
+}
+
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+#rose-image.effect-xray { filter: grayscale(1) invert(1); }
+#rose-image.effect-invert { filter: invert(1); }
+#rose-image.effect-fliph { transform: scaleX(-1); }
+#rose-image.effect-flipv { transform: scaleY(-1); }
+#rose-image.effect-glow { filter: drop-shadow(0 0 18px #ff5ca8); }
+#rose-image.effect-shadow { filter: drop-shadow(8px 8px 7px #000000); }
+#rose-image.effect-bold-shadow { filter: drop-shadow(14px 14px 0 #000000); }
+#rose-image.effect-dropshadow { filter: drop-shadow(0 8px 14px #f4b4d9); }
+#rose-image.effect-blur { filter: blur(3px); }
+#rose-image.effect-wave { filter: url(#wave-filter); }
+#rose-image.effect-mask { -webkit-mask-image: radial-gradient(circle, #000000 48%, transparent 76%); mask-image: radial-gradient(circle, #000000 48%, transparent 76%); }
+#rose-image.effect-alpha { opacity: 0.4; }
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .photo-frame {
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+
+  .effect-controls button {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame img {
+    transition: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #090d10;
+    --color-frame-bg: #111820;
+  }
+}

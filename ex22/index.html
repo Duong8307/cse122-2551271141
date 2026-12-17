@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chế độ Sáng / Tối</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="theme-page">
+    <header class="page-header">
+      <h1>Chế độ Tối / Sáng</h1>
+      <button id="theme-toggle" type="button" aria-label="Chuyển sang chế độ sáng" aria-pressed="true">
+        <span></span>
+      </button>
+    </header>
+    <section class="cards-grid">
+      <article class="info-card">
+        <h2>Biến CSS (CSS Variables)</h2>
+        <p>Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class <code>.dark</code>.</p>
+      </article>
+      <article class="info-card">
+        <h2>Chuyển đổi bằng JavaScript</h2>
+        <p>Nút gạt thêm/bỏ class <code>.dark</code> — mọi thành phần tự đổi màu.</p>
+      </article>
+      <article class="info-card">
+        <h2>Chuyển màu mượt</h2>
+        <p>Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.</p>
+      </article>
+    </section>
+    <p class="theme-status" id="theme-status">Đây là giao diện ở chế độ TỐI (đang bật).</p>
+  </main>
+</body>
+</html>
