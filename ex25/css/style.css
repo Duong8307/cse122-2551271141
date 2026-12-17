@@ -1,0 +1,82 @@
+:root {
+  --color-page-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-primary: #0d6efd;
+  --color-white: #ffffff;
+  --color-shadow: rgba(15, 23, 42, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+}
+
+.container {
+  max-width: 1210px;
+}
+
+.hero {
+  min-height: 286px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 7px var(--color-shadow);
+}
+
+.hero h1 {
+  color: var(--color-primary);
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+}
+
+.hero .lead {
+  max-width: 650px;
+}
+
+.card-img-top {
+  height: 256px;
+  object-fit: cover;
+}
+
+footer {
+  color: var(--color-white);
+}
+
+@media (max-width: 575px) {
+  .hero {
+    min-height: 250px;
+    padding: 28px;
+  }
+
+  .card-img-top {
+    height: 220px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #e2e8f0;
+    --color-primary: #60a5fa;
+  }
+
+  .card {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-color: #334155;
+  }
+
+  .text-secondary {
+    color: #94a3b8 !important;
+  }
+}

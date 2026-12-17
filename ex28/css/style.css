@@ -1,0 +1,60 @@
+:root {
+  --color-page-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-text: #212529;
+  --color-primary: #0d6efd;
+  --color-caption-bg: rgba(0, 0, 0, 0.69);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#landmark-carousel .carousel-item img {
+  height: 490px;
+  object-fit: cover;
+}
+
+h1 {
+  color: var(--color-primary);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+#landmark-carousel .carousel-caption {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 48px 16px 24px;
+  background: linear-gradient(transparent, var(--color-caption-bg));
+}
+
+.tab-content {
+  min-height: 135px;
+}
+
+@media (max-width: 600px) {
+  #landmark-carousel .carousel-item img {
+    height: 280px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-primary: #60a5fa;
+  }
+
+  body.bg-light {
+    background-color: var(--color-page-bg) !important;
+    color: var(--color-text);
+  }
+
+  .tab-content.bg-white {
+    background-color: var(--color-surface) !important;
+    color: var(--color-text);
+  }
+}
