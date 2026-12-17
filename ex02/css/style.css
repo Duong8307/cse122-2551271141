@@ -1,36 +1,97 @@
-body {
-    background-color: white;
-    margin: 0 auto;
-    padding: 24px;
-    font-family: 'Times New Roman', Times, serif;
-    text-align: 1.8;
-    font-size: 18px;
+:root {
+  --color-page-bg: #ffffff;
+  --color-gold-start: #c9a227;
+  --color-gold-end: #a8861b;
+  --color-text: #ffffff;
+  --color-shadow: rgba(0, 0, 0, 0.25);
+  --color-text-shadow: rgba(0, 0, 0, 0.5);
+  --color-image-border: rgba(255, 255, 255, 0.85);
 }
 
-.banner {
-    background: linear-gradient(160deg, #C9A227, #A8861B);
-    display: flow-root;
-    margin: 30px auto;
-    max-width: 100%;
-    width: 820px;
-    color: #FFFFFF;
-    padding: 28px 36px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-page-bg);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.tour-banner {
+  width: 820px;
+  max-width: 100%;
+  display: flow-root;
+  padding: 28px 36px;
+  background: linear-gradient(160deg, var(--color-gold-start), var(--color-gold-end));
+  color: var(--color-text);
+  box-shadow: 0 4px 12px var(--color-shadow);
 }
 
 h1 {
-    color: #FFFFFF;
-    font-size: 26px;
-    text-align: center;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  margin: 0 0 18px;
+  color: var(--color-text);
+  font-size: 26px;
+  text-align: center;
+  text-shadow: 1px 1px 3px var(--color-text-shadow);
 }
 
-.anh-noi {
-    float: right;
-    margin: 0 0 14px 18px;
-    border-radius: 4px;
-    width: 260px;
-    border: 3px solid rgba(255,255,255,0.85);
-    box-sizing: border-box;
+.tour-banner p {
+  margin: 0 0 16px;
+  text-align: justify;
+}
+
+.tour-banner p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-image {
+  float: right;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 14px 18px;
+  border-radius: 4px;
+  border: 3px solid var(--color-image-border);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  .tour-banner {
+    padding: 20px;
+  }
+
+  .hero-image {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #111827;
+    --color-gold-start: #927112;
+    --color-gold-end: #6b520c;
+  }
 }
