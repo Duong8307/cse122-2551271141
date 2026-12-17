@@ -1,16 +1,26 @@
-* {
+:root {
+  --color-page-bg: #ffffff;
+  --color-text: #111827;
+  --color-primary: #1565c0;
+  --color-dropcap: #c62828;
+  --color-white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
   padding: 28px 16px;
-  background-color: #ffffff;
+  background-color: var(--color-page-bg);
   font-family: "Times New Roman", Times, Georgia, serif;
-  color: #111827;
+  color: var(--color-text);
 }
 
-.bai-viet {
+.city-article {
   max-width: 860px;
   margin: 0 auto;
 }
@@ -18,7 +28,7 @@ body {
 h1 {
   margin: 0;
   text-align: center;
-  color: #1565C0;
+  color: var(--color-primary);
   font-size: 30px;
   font-weight: bold;
   text-transform: uppercase;
@@ -31,7 +41,7 @@ h1 span {
   margin-top: 2px;
 }
 
-.anh-banner {
+.banner-image {
   display: block;
   width: 100%;
   max-height: 280px;
@@ -40,15 +50,15 @@ h1 span {
   margin: 18px 0 20px;
 }
 
-.doan-van {
+.article-paragraph {
   margin: 0 0 18px;
   font-size: 16.5px;
   line-height: 1.75;
   text-align: justify;
 }
 
-.doan-van::first-letter {
-  color: #C62828;
+.article-paragraph::first-letter {
+  color: var(--color-dropcap);
   font-size: 3rem;
   font-weight: bold;
   float: left;
@@ -56,11 +66,11 @@ h1 span {
   padding: 0.1rem 0.35rem 0 0;
 }
 
-.tieu-de-phu {
+.section-bar {
   margin: 18px 0;
   padding: 7px 14px;
-  background-color: #1565C0;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   text-align: right;
   font-size: 16px;
   font-weight: normal;
@@ -71,11 +81,21 @@ h1 span {
     font-size: 24px;
   }
 
-  .anh-banner {
+  .banner-image {
     max-height: 210px;
   }
 
-  .tieu-de-phu {
+  .section-bar {
     text-align: center;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --color-text: #e2e8f0;
+    --color-primary: #60a5fa;
+    --color-dropcap: #f87171;
+    --color-white: #0f172a;
   }
 }

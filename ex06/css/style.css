@@ -1,16 +1,29 @@
-* {
+:root {
+  --color-page-bg: #faf3e0;
+  --color-text: #1f2937;
+  --color-accent: #e65100;
+  --color-surface: #ffffff;
+  --color-row-alt: #fdf8ef;
+  --color-row-border: #e0d6c2;
+  --color-white: #ffffff;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
   padding: 36px 16px;
-  background-color: #FAF3E0;
+  background-color: var(--color-page-bg);
   font-family: "Times New Roman", Times, Georgia, serif;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
-.khung-trang {
+.menu-page {
   max-width: 860px;
   margin: 0 auto;
 }
@@ -18,44 +31,44 @@ body {
 h1 {
   margin: 0 0 26px;
   text-align: center;
-  color: #E65100;
+  color: var(--color-accent);
   font-size: 28px;
   font-weight: bold;
 }
 
-.bo-cuc {
+.menu-layout {
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 28px;
   align-items: start;
 }
 
-.cot-anh {
+.media-column {
   margin: 0;
   padding-top: 20px;
   text-align: center;
 }
 
-.cot-anh img {
+.media-column img {
   max-width: 100%;
   height: auto;
   border-radius: 6px;
 }
 
-.cot-bang {
+.table-column {
   overflow-x: auto;
 }
 
 table {
   width: 100%;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border-collapse: collapse;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 20px var(--color-shadow);
 }
 
 thead th {
-  background-color: #E65100;
-  color: #FFFFFF;
+  background-color: var(--color-accent);
+  color: var(--color-white);
   font-weight: bold;
   padding: 10px 14px;
   text-align: left;
@@ -65,33 +78,45 @@ thead th {
 tbody td {
   padding: 10px 14px;
   font-size: 16px;
-  border-bottom: 1px solid #E0D6C2;
+  border-bottom: 1px solid var(--color-row-border);
 }
 
 tbody tr:nth-child(even) {
-  background-color: #FDF8EF;
+  background-color: var(--color-row-alt);
 }
 
 tbody tr:last-child td {
   border-bottom: none;
 }
 
-.cot-stt {
+.col-index {
   width: 68px;
   text-align: center;
 }
 
 @media (max-width: 640px) {
-  .bo-cuc {
+  .menu-layout {
     grid-template-columns: 1fr;
     gap: 18px;
   }
 
-  .cot-anh {
+  .media-column {
     padding-top: 0;
   }
 
-  .cot-anh img {
+  .media-column img {
     max-width: 180px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #1c1917;
+    --color-text: #f5f5f4;
+    --color-accent: #fb923c;
+    --color-surface: #292524;
+    --color-row-alt: #332e2c;
+    --color-row-border: #44403c;
+    --color-white: #1c1917;
   }
 }
