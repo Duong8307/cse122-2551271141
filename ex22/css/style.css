@@ -1,145 +1,143 @@
 :root {
-  color-scheme: light;
-  --color-page-bg: #f1f5f9;
-  --color-text: #1e293b;
-  --color-card-bg: #ffffff;
-  --color-border: #e2e8f0;
-  --color-accent: #2563eb;
-  --color-muted: #64748b;
-  --color-toggle-bg: #cbd5e1;
-  --color-toggle-thumb: #ffffff;
+    --nen: #ffffff;
+    --chu: #0f172a;
+    --the: #f1f5f9;
+    --vien: #e2e8f0;
+    --nhan: #2563eb;
+    --cham-gat: #ffffff;
 }
 
-:root.dark {
-  color-scheme: dark;
-  --color-page-bg: #0f172a;
-  --color-text: #e2e8f0;
-  --color-card-bg: #1e293b;
-  --color-border: #334155;
-  --color-accent: #60a5fa;
-  --color-muted: #94a3b8;
-  --color-toggle-bg: #60a5fa;
-  --color-toggle-thumb: #ffffff;
+body.toi {
+    --nen: #0f172a;
+    --chu: #e2e8f0;
+    --the: #1e293b;
+    --vien: #334155;
+    --nhan: #60a5fa;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-    --color-page-bg: #0f172a;
-    --color-text: #e2e8f0;
-    --color-card-bg: #1e293b;
-    --color-border: #334155;
-    --color-accent: #60a5fa;
-    --color-muted: #94a3b8;
-    --color-toggle-bg: #60a5fa;
-    --color-toggle-thumb: #ffffff;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  padding: 38px 22px;
-  background-color: var(--color-page-bg);
-  color: var(--color-text);
-  font-family: Arial, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--nen);
+    color: var(--chu);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
 }
 
-.theme-page {
-  width: min(100%, 1300px);
-  margin: 0 auto;
+.khung-bai {
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 30px;
+.thanh-dau {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
-.page-header h1 {
-  margin: 0;
-  font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+.thanh-dau h1 {
+    margin: 0;
+    color: var(--chu);
+    font-size: 24px;
 }
 
-#theme-toggle {
-  width: 90px;
-  height: 45px;
-  flex: 0 0 90px;
-  padding: 5px;
-  border: 0;
-  border-radius: 999px;
-  background-color: var(--color-toggle-bg);
-  cursor: pointer;
+.cong-gat {
+    position: relative;
+    flex: 0 0 64px;
+    height: 32px;
+    cursor: pointer;
 }
 
-#theme-toggle span {
-  display: block;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background-color: var(--color-toggle-thumb);
-  transition: transform 0.3s ease;
+/* Ẩn ô checkbox trên giao diện và vẫn cho phép điều khiển bằng bàn phím. */
+.an-truc-quan {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-:root.dark #theme-toggle span {
-  transform: translateX(45px);
+.thanh-gat {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    background: var(--nhan);
 }
 
-.cards-grid {
-  display: grid;
-  gap: 20px;
+/* Tạo chấm tròn trắng nằm trong thanh gạt. */
+.thanh-gat::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--cham-gat);
+    transition: transform 0.25s ease;
 }
 
-.info-card {
-  padding: 22px 28px;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  background-color: var(--color-card-bg);
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+/* Khi bật chế độ tối, trượt chấm tròn sang phải. */
+.cong-gat input:checked + .thanh-gat::before {
+    transform: translateX(32px);
 }
 
-.info-card h2 {
-  margin: 0 0 10px;
-  color: var(--color-accent);
-  font-size: 1.4rem;
+.cong-gat input:focus-visible + .thanh-gat {
+    outline: 2px solid var(--nhan);
+    outline-offset: 3px;
 }
 
-.info-card p {
-  margin: 0;
-  color: var(--color-text);
-  font-size: 1.1rem;
-  line-height: 1.6;
+.the {
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border: 1px solid var(--vien);
+    border-radius: 10px;
+    background: var(--the);
 }
 
-.info-card code {
-  color: inherit;
+.the h2 {
+    margin: 0 0 6px;
+    color: var(--nhan);
+    font-size: 17px;
 }
 
-.theme-status {
-  margin: 22px 0 0;
-  color: var(--color-muted);
-  font-size: 1rem;
+.the p,
+footer p {
+    margin: 0;
 }
 
-@media (max-width: 700px) {
-  body {
-    padding: 26px 16px;
-  }
+footer {
+    font-size: 14px;
+}
 
-  .page-header {
-    margin-bottom: 22px;
-  }
+body,
+.thanh-dau h1,
+.the,
+.the h2,
+.thanh-gat {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
 
-  .info-card {
-    padding: 18px;
-  }
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .thanh-dau h1 {
+        font-size: 20px;
+    }
+
+    .the {
+        padding: 12px 14px;
+    }
 }

@@ -1,15 +1,16 @@
-const themeButton = document.querySelector("#theme-toggle");
-const statusMessage = document.querySelector("#theme-status");
+const nutGat = document.getElementById("doi-che-do");
+const trangThai = document.getElementById("trang-thai");
 
-themeButton.addEventListener("click", () => {
-  const darkMode = document.documentElement.classList.toggle("dark");
-  document.documentElement.classList.toggle("light", !darkMode);
-  themeButton.setAttribute("aria-pressed", String(darkMode));
-  themeButton.setAttribute(
-    "aria-label",
-    darkMode ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"
-  );
-  statusMessage.textContent = darkMode
-    ? "Đây là giao diện ở chế độ TỐI (đang bật)."
-    : "Đây là giao diện ở chế độ SÁNG (đang bật).";
-});
+const capNhatCheDo = () => {
+    const dangToi = nutGat.checked;
+
+    document.body.classList.toggle("toi", dangToi);
+    nutGat.setAttribute("aria-checked", String(dangToi));
+
+    trangThai.textContent = dangToi
+        ? "Đây là giao diện ở chế độ Tối (đang bật)."
+        : "Đây là giao diện ở chế độ Sáng.";
+};
+
+nutGat.addEventListener("change", capNhatCheDo);
+capNhatCheDo();
