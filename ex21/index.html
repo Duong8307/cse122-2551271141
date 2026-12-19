@@ -1,49 +1,91 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hệ thống bài tập Lập trình Web</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hệ thống bài tập Lập trình Web với bố cục cổng thông tin 4 vùng bằng CSS Grid Areas.">
+    <title>Hệ thống bài tập Lập trình Web</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-banner">
-    <img src="images/LogoTT.gif" alt="Logo trung tâm">
-    <h1>Hệ thống bài tập Lập trình Web</h1>
-  </header>
-  <div class="page-layout">
-    <nav class="sidebar-nav" aria-label="Bài học">
-      <a href="#html">Ngôn ngữ HTML</a>
-      <a href="#javascript">Ngôn ngữ JavaScript</a>
-      <a href="#js-objects">Các đối tượng trong JavaScript</a>
-      <a href="#css">CSS và bố cục hiện đại</a>
-    </nav>
-    <main class="main-content">
-      <h2>Bài tập HTML cơ bản</h2>
-      <ul class="sub-menu">
-        <li>Đảo chuỗi</li>
-        <li>Phân tích chuỗi</li>
-        <li>Tìm và thay thế</li>
-      </ul>
-      <section class="sample-box" id="html">
-        <p>Thiết kế trang web có nội dung như sau:</p>
-        <div>Trung Tâm Tin học – ĐH KHTN<br>Chào mừng các bạn đến với ngôn ngữ HTML</div>
-      </section>
-      <section class="sample-box topic-note" id="javascript">
-        <p><strong>Ngôn ngữ JavaScript:</strong> Xử lý sự kiện, DOM và tương tác trên trang.</p>
-      </section>
-      <section class="sample-box topic-note" id="js-objects">
-        <p><strong>Đối tượng trong JavaScript:</strong> Làm việc với Date, String, Array và Math.</p>
-      </section>
-      <section class="sample-box topic-note" id="css">
-        <p><strong>CSS và bố cục hiện đại:</strong> Sử dụng CSS Grid, Flexbox và Responsive Design.</p>
-      </section>
-    </main>
-    <aside class="ad-sidebar" aria-label="Quảng cáo">
-      <img src="images/Qcao01.gif" alt="Thông tin khóa học 1">
-      <img src="images/Qcao02.gif" alt="Thông tin khóa học 2">
-    </aside>
-  </div>
+    <div class="trang">
+        <header class="banner">
+            <img src="images/LogoTT.gif" alt="Logo trung tâm" width="96" height="96">
+            <h1>Hệ thống bài tập Lập trình Web</h1>
+        </header>
+        <nav class="menu" aria-label="Danh mục chính">
+            <ul>
+                <li><a href="#html" class="active">Ngôn ngữ HTML</a></li>
+                <li><a href="#javascript">Ngôn ngữ JavaScript</a></li>
+                <li><a href="#doi-tuong">Các đối tượng trong JavaScript</a></li>
+                <li><a href="#css">CSS và bố cục hiện đại</a></li>
+            </ul>
+        </nav>
+
+        <main class="noi-dung">
+            <section class="chu-de chu-de-mac-dinh" id="html">
+                <h2>Bài tập HTML cơ bản</h2>
+
+                <nav class="menu-con" aria-label="Bài tập con">
+                    <ul>
+                        <li><a href="#dao-chuoi">Đảo chuỗi</a></li>
+                        <li><a href="#phan-tich-chuoi">Phân tích chuỗi</a></li>
+                        <li><a href="#tim-va-thay-the">Tìm và thay thế</a></li>
+                    </ul>
+                </nav>
+
+                <div class="khung-noi-dung">
+                    <p>Thiết kế trang web có nội dung như sau:</p>
+
+                    <div class="loi-chao">
+                        <p>Trung Tâm Tin học – ĐH KHTN</p>
+                        <p>Chào mừng các bạn đến với ngôn ngữ HTML</p>
+                    </div>
+                </div>
+
+                <section class="khung-noi-dung bai-tap" id="dao-chuoi">
+                    <h3>Đảo chuỗi</h3>
+                    <p>Nhập một chuỗi và hiển thị các ký tự theo thứ tự ngược lại.</p>
+                </section>
+
+                <section class="khung-noi-dung bai-tap" id="phan-tich-chuoi">
+                    <h3>Phân tích chuỗi</h3>
+                    <p>Nhập một chuỗi và đếm số ký tự trong chuỗi.</p>
+                </section>
+
+                <section class="khung-noi-dung bai-tap" id="tim-va-thay-the">
+                    <h3>Tìm và thay thế</h3>
+                    <p>Tìm một từ trong chuỗi và thay bằng từ mới.</p>
+                </section>
+            </section>
+
+            <section class="chu-de" id="javascript">
+                <h2>Ngôn ngữ JavaScript</h2>
+                <div class="khung-noi-dung">
+                    <p>Thực hành biến, hàm và xử lý sự kiện khi bấm nút.</p>
+                </div>
+            </section>
+
+            <section class="chu-de" id="doi-tuong">
+                <h2>Các đối tượng trong JavaScript</h2>
+                <div class="khung-noi-dung">
+                    <p>Thực hành với các đối tượng String, Array và Date.</p>
+                </div>
+            </section>
+
+            <section class="chu-de" id="css">
+                <h2>CSS và bố cục hiện đại</h2>
+                <div class="khung-noi-dung">
+                    <p>Thực hành dàn trang bằng Flexbox, CSS Grid và media query.</p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="quang-cao" aria-label="Quảng cáo">
+            <img src="images/Qcao01.gif" alt="Quảng cáo 1" width="130" height="180">
+            <img src="images/Qcao02.gif" alt="Quảng cáo 2" width="136" height="210">
+        </aside>
+    </div>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
