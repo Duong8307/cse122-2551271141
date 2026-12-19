@@ -1,122 +1,129 @@
 :root {
-  --color-page-bg: #111827;
-  --color-text: #e5e7eb;
-  --color-screen-bg: #022c22;
-  --color-screen-text: #4ade80;
-  --color-key-bg: #25313f;
-  --color-operator: #0d6efd;
-  --color-clear: #dc2626;
-  --color-equals: #16a34a;
-  --color-focus: #93c5fd;
+    --bg-body: #eef1f5;
+    --bg-calc: #111827;
+    --bg-screen: #022c22;
+    --color-screen: #4ade80;
+    --bg-btn: #25313f;
+    --color-btn: #e5e7eb;
+    --bg-op: #0d6efd;
+    --bg-clear: #dc2626;
+    --bg-equal: #16a34a;
+    --color-white: #ffffff;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  background-color: var(--color-page-bg);
-  color: var(--color-text);
-  font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-body);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.calculator {
-  width: min(100%, 1140px);
-  padding: clamp(24px, 5vw, 58px);
-  border-radius: 32px;
-  background-color: var(--color-page-bg);
+.may-tinh {
+    width: 100%;
+    max-width: 320px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--bg-calc);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
-.display {
-  min-height: clamp(150px, 22vw, 285px);
-  margin-bottom: clamp(24px, 4vw, 44px);
-  padding: clamp(24px, 4vw, 46px);
-  overflow: hidden;
-  border-radius: 28px;
-  background-color: var(--color-screen-bg);
-  color: var(--color-screen-text);
-  text-align: right;
+.man-hinh {
+    min-height: 80px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--bg-screen);
+    color: var(--color-screen);
+    font-family: Consolas, monospace;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
 
-.expression {
-  min-height: 1.2em;
-  overflow: hidden;
-  opacity: 0.8;
-  font-size: clamp(1.3rem, 4vw, 2.8rem);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.phep-tinh {
+    min-height: 18px;
+    font-size: 14px;
+    opacity: 0.75;
 }
 
-.result {
-  display: block;
-  overflow: hidden;
-  font-size: clamp(2.5rem, 8vw, 6rem);
-  font-weight: 700;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.ket-qua {
+    display: block;
+    font-size: 34px;
+    font-weight: bold;
 }
 
-.keypad {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(8px, 2.4vw, 28px);
+.ban-phim {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
 }
 
-button {
-  min-height: clamp(64px, 12vw, 150px);
-  border: 0;
-  border-radius: 24px;
-  background-color: var(--color-key-bg);
-  color: var(--color-text);
-  cursor: pointer;
-  font-size: clamp(1.5rem, 4.5vw, 3.5rem);
+.ban-phim button {
+    min-height: 42px;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bg-btn);
+    color: var(--color-btn);
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.15s ease;
 }
 
-button:hover {
-  filter: brightness(1.2);
+.ban-phim button:hover {
+    filter: brightness(1.15);
 }
 
-button:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+.ban-phim button:active {
+    transform: scale(0.96);
+    filter: brightness(0.9);
 }
 
-.key-operator {
-  background-color: var(--color-operator);
+.ban-phim button:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
 }
 
-.key-clear {
-  background-color: var(--color-clear);
+.ban-phim .nut-phep-tinh {
+    background: var(--bg-op);
+    color: var(--color-white);
 }
 
-.key-equals {
-  background-color: var(--color-equals);
+.ban-phim .nut-xoa {
+    background: var(--bg-clear);
+    color: var(--color-white);
 }
 
-.key-zero {
-  grid-column: span 2;
+.ban-phim .nut-bang {
+    background: var(--bg-equal);
+    color: var(--color-white);
 }
 
-@media (max-width: 600px) {
-  .calculator {
-    border-radius: 0;
-  }
-
-  button {
-    border-radius: 14px;
-  }
+.nut-khong {
+    grid-column: span 2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page-bg: #030712;
-    --color-key-bg: #1f2937;
-  }
+@media (max-width: 360px) {
+    .may-tinh {
+        padding: 12px;
+    }
+
+    .ket-qua {
+        font-size: 28px;
+    }
+
+    .ban-phim {
+        gap: 6px;
+    }
+
+    .ban-phim button {
+        min-height: 38px;
+    }
 }

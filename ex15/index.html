@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Máy tính đơn giản</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ứng dụng máy tính bỏ túi đơn giản hỗ trợ biểu thức ngoặc, phần trăm và nhập bàn phím.">
+    <title>Máy tính bỏ túi</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="calculator" aria-label="Máy tính">
-    <div class="display" aria-live="polite">
-      <div id="expression-display" class="expression">12 + 8 × 3</div>
-      <output id="result-display" class="result">36</output>
-    </div>
-    <div class="keypad" id="keypad">
-      <button type="button" data-action="clear" class="key-clear">C</button>
-      <button type="button" data-action="parentheses">()</button>
-      <button type="button" data-value="%">%</button>
-      <button type="button" data-value="/" class="key-operator">÷</button>
-      <button type="button" data-value="7">7</button>
-      <button type="button" data-value="8">8</button>
-      <button type="button" data-value="9">9</button>
-      <button type="button" data-value="*" class="key-operator">×</button>
-      <button type="button" data-value="4">4</button>
-      <button type="button" data-value="5">5</button>
-      <button type="button" data-value="6">6</button>
-      <button type="button" data-value="-" class="key-operator">−</button>
-      <button type="button" data-value="1">1</button>
-      <button type="button" data-value="2">2</button>
-      <button type="button" data-value="3">3</button>
-      <button type="button" data-value="+" class="key-operator">+</button>
-      <button type="button" data-value="0" class="key-zero">0</button>
-      <button type="button" data-value=".">.</button>
-      <button type="button" data-action="equals" class="key-equals">=</button>
-    </div>
-  </main>
+    <main class="may-tinh" aria-label="Máy tính bỏ túi">
+        <div class="man-hinh">
+            <div class="phep-tinh" id="phep-tinh"></div>
+            <output class="ket-qua" id="ket-qua" aria-live="polite">0</output>
+        </div>
+
+        <div class="ban-phim" id="ban-phim">
+            <button type="button" class="nut-xoa" data-phim="C">C</button>
+            <button type="button" class="nut-phep-tinh" data-phim="()" aria-label="Mở hoặc đóng ngoặc">( )</button>
+            <button type="button" class="nut-phep-tinh" data-phim="%">%</button>
+            <button type="button" class="nut-phep-tinh" data-phim="/">÷</button>
+
+            <button type="button" data-phim="7">7</button>
+            <button type="button" data-phim="8">8</button>
+            <button type="button" data-phim="9">9</button>
+            <button type="button" class="nut-phep-tinh" data-phim="*">×</button>
+
+            <button type="button" data-phim="4">4</button>
+            <button type="button" data-phim="5">5</button>
+            <button type="button" data-phim="6">6</button>
+            <button type="button" class="nut-phep-tinh" data-phim="-">−</button>
+
+            <button type="button" data-phim="1">1</button>
+            <button type="button" data-phim="2">2</button>
+            <button type="button" data-phim="3">3</button>
+            <button type="button" class="nut-phep-tinh" data-phim="+">+</button>
+
+            <button type="button" class="nut-khong" data-phim="0">0</button>
+            <button type="button" data-phim=".">.</button>
+            <button type="button" class="nut-bang" data-phim="=">=</button>
+        </div>
+    </main>
+
+    <script src="js/script.js" defer></script>
 </body>
 </html>
