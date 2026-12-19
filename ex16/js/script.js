@@ -1,66 +1,68 @@
-const form = document.querySelector("#task-form");
-const input = document.querySelector("#task-input");
-const list = document.querySelector("#task-list");
-const remaining = document.querySelector("#remaining-count");
+const congViec = [
+    { ten: "Đọc chương HTML5 cơ bản", done: false },
+    { ten: "Làm bài tập CSS Grid", done: false },
+    { ten: "Quay video OBS nộp bài", done: false }
+];
 
-function updateCount() {
-  const count = list.querySelectorAll("li:not(.completed)").length;
-  remaining.textContent = `Còn ${count} việc chưa hoàn thành`;
+const thanhNhap = document.getElementById("thanh-nhap");
+const oNhap = document.getElementById("viec-moi");
+const danhSach = document.getElementById("danh-sach");
+const chanTrang = document.getElementById("chan-trang");
+const mauCongViec = document.getElementById("mau-cong-viec");
+
+function capNhatSoDem() {
+    const soViecConLai = congViec.filter(viec => !viec.done).length;
+    chanTrang.textContent = `Còn ${soViecConLai} việc chưa hoàn thành`;
 }
 
-function addTask(text, completed = false) {
-  const item = document.createElement("li");
-  const toggle = document.createElement("button");
-  const label = document.createElement("span");
-  const remove = document.createElement("button");
+function hienThiCongViec(viec) {
+    const dong = mauCongViec.content.firstElementChild.cloneNode(true);
+    const oKiem = dong.querySelector(".o-kiem");
+    const tenViec = dong.querySelector(".ten-viec");
+    const nutXoa = dong.querySelector(".nut-xoa");
 
-  item.classList.toggle("completed", completed);
-  toggle.type = "button";
-  toggle.className = "toggle-btn";
-  toggle.setAttribute("aria-pressed", String(completed));
-  label.className = "task-text";
-  label.textContent = text;
-  remove.type = "button";
-  remove.className = "delete-btn";
-  remove.textContent = "Xoá";
-  remove.setAttribute("aria-label", `Xoá việc: ${text}`);
+    tenViec.textContent = viec.ten;
+    nutXoa.setAttribute("aria-label", `Xoá công việc: ${viec.ten}`);
+    oKiem.checked = viec.done;
+    dong.classList.toggle("done", viec.done);
 
-  const setState = (done) => {
-    item.classList.toggle("completed", done);
-    toggle.setAttribute("aria-pressed", String(done));
-    toggle.setAttribute(
-      "aria-label",
-      done ? `Đánh dấu chưa xong: ${text}` : `Đánh dấu hoàn thành: ${text}`
-    );
-    updateCount();
-  };
+    oKiem.addEventListener("change", function () {
+        viec.done = oKiem.checked;
+        dong.classList.toggle("done", viec.done);
+        capNhatSoDem();
+    });
 
-  const toggleState = () => setState(!item.classList.contains("completed"));
-  toggle.addEventListener("click", toggleState);
-  label.addEventListener("click", toggleState);
-  remove.addEventListener("click", () => {
-    item.remove();
-    updateCount();
-  });
+    nutXoa.addEventListener("click", function () {
+        const viTri = congViec.indexOf(viec);
+        congViec.splice(viTri, 1);
+        dong.remove();
+        capNhatSoDem();
+        oNhap.focus();
+    });
 
-  setState(completed);
-  item.append(toggle, label, remove);
-  list.append(item);
-  updateCount();
+    danhSach.append(dong);
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const text = input.value.trim();
-  if (!text) {
-    input.focus();
-    return;
-  }
-  addTask(text);
-  input.value = "";
-  input.focus();
+thanhNhap.addEventListener("submit", function (suKien) {
+    suKien.preventDefault();
+
+    const ten = oNhap.value.trim();
+
+    if (!ten) {
+        oNhap.value = "";
+        oNhap.focus();
+        return;
+    }
+
+    const viecMoi = { ten, done: false };
+    congViec.push(viecMoi);
+
+    hienThiCongViec(viecMoi);
+    capNhatSoDem();
+
+    oNhap.value = "";
+    oNhap.focus();
 });
 
-addTask("Đọc chương HTML5 cơ bản", true);
-addTask("Làm bài tập CSS Grid");
-addTask("Quay video OBS nộp bài");
+congViec.forEach(hienThiCongViec);
+capNhatSoDem();
