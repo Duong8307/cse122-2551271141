@@ -1,65 +1,102 @@
-const form = document.querySelector("#register-form");
-const successMessage = document.querySelector("#form-result");
-const fields = {
-  fullName: document.querySelector("#full-name"),
-  email: document.querySelector("#email"),
-  password: document.querySelector("#password"),
-  confirmPassword: document.querySelector("#confirm-password")
-};
-const errors = {
-  fullName: document.querySelector("#full-name-error"),
-  email: document.querySelector("#email-error"),
-  password: document.querySelector("#password-error"),
-  confirmPassword: document.querySelector("#confirm-password-error")
-};
+const form = document.getElementById("form-dk");
+const hoTen = document.getElementById("ho-ten");
+const email = document.getElementById("email");
+const matKhau = document.getElementById("mat-khau");
+const xacNhan = document.getElementById("xac-nhan");
+const thongBaoChung = document.getElementById("thong-bao-chung");
 
-function validate() {
-  const values = Object.fromEntries(
-    Object.entries(fields).map(([name, field]) => [name, field.value.trim()])
-  );
-  const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email);
-  const checks = {
-    fullName: values.fullName ? "" : "✗ Vui lòng nhập họ tên.",
-    email: emailIsValid ? "" : "✗ Email không hợp lệ (thiếu tên miền).",
-    password: values.password.length >= 6 ? "" : "✗ Mật khẩu phải có ít nhất 6 ký tự.",
-    confirmPassword:
-      values.confirmPassword && values.confirmPassword === values.password
-        ? ""
-        : "✗ Mật khẩu xác nhận chưa khớp."
-  };
+const quyTac = [
+    {
+        oNhap: hoTen,
+        thongBao: document.getElementById("tb-ho-ten"),
+        kiemTra(giaTri) {
+            const ten = giaTri.trim();
 
-  Object.keys(fields).forEach((name) => {
-    const field = fields[name];
-    const message = checks[name];
-    const hasError = Boolean(message);
-    field.classList.toggle("invalid", hasError);
-    field.classList.toggle("valid", !hasError);
-    field.setAttribute("aria-invalid", String(hasError));
-    errors[name].textContent = message || "✓ Hợp lệ";
-    errors[name].classList.toggle("is-error", hasError);
-    errors[name].classList.toggle("is-valid", !hasError);
-  });
+            if (!ten) {
+                return "Vui lòng nhập họ và tên.";
+            }
 
-  return Object.values(checks).every((message) => !message);
+            return ten.length < 2 ? "Họ và tên phải có ít nhất 2 ký tự." : "";
+        }
+    },
+    {
+        oNhap: email,
+        thongBao: document.getElementById("tb-email"),
+        kiemTra(giaTri) {
+            const diaChi = giaTri.trim();
+            const mauEmail = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+
+            if (!diaChi) {
+                return "Vui lòng nhập email.";
+            }
+
+            return mauEmail.test(diaChi)
+                ? ""
+                : "Email không hợp lệ, ví dụ an.nv@tlu.edu.vn.";
+        }
+    },
+    {
+        oNhap: matKhau,
+        thongBao: document.getElementById("tb-mat-khau"),
+        kiemTra(giaTri) {
+            return giaTri.length < 6 ? "Mật khẩu phải có ít nhất 6 ký tự." : "";
+        }
+    },
+    {
+        oNhap: xacNhan,
+        thongBao: document.getElementById("tb-xac-nhan"),
+        kiemTra(giaTri) {
+            if (!giaTri) {
+                return "Vui lòng xác nhận mật khẩu.";
+            }
+
+            return giaTri !== matKhau.value ? "Mật khẩu xác nhận không khớp." : "";
+        }
+    }
+];
+
+function kiemTraTruong(truong) {
+    const loi = truong.kiemTra(truong.oNhap.value);
+    const hopLe = loi === "";
+    const trangThai = hopLe ? "ok" : "loi";
+
+    truong.oNhap.classList.remove("ok", "loi");
+    truong.oNhap.classList.add(trangThai);
+
+    /* aria-invalid giúp trình đọc màn hình nhận biết ô đang có lỗi. */
+    truong.oNhap.setAttribute("aria-invalid", String(!hopLe));
+
+    truong.thongBao.className = "tb " + trangThai;
+    truong.thongBao.textContent = hopLe ? "✓ Hợp lệ" : "✗ " + loi;
+
+    return hopLe;
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  successMessage.textContent = "";
-  if (!validate()) {
-    form.querySelector(".invalid")?.focus();
-    return;
-  }
-  successMessage.textContent = "Đăng ký thành công!";
-});
+/* Chỉ kiểm tra khi người dùng nhập hoặc bấm Đăng ký. */
+for (const truong of quyTac) {
+    truong.oNhap.addEventListener("input", function () {
+        thongBaoChung.textContent = "";
+        kiemTraTruong(truong);
 
-Object.values(fields).forEach((field) => {
-  field.addEventListener("input", () => {
-    if (form.querySelector(".valid, .invalid")) {
-      successMessage.textContent = "";
-      validate();
+        /* Kiểm tra lại ô xác nhận nếu đã được kiểm tra trước đó. */
+        if (truong.oNhap === matKhau && xacNhan.hasAttribute("aria-invalid")) {
+            const truongXacNhan = quyTac.find(muc => muc.oNhap === xacNhan);
+            kiemTraTruong(truongXacNhan);
+        }
+    });
+}
+
+form.addEventListener("submit", function (suKien) {
+    suKien.preventDefault();
+
+    /* Kiểm tra cả bốn ô để hiển thị mọi lỗi sau một lần bấm. */
+    const cacTruongLoi = quyTac.filter(truong => !kiemTraTruong(truong));
+
+    if (cacTruongLoi.length > 0) {
+        thongBaoChung.textContent = "";
+        cacTruongLoi[0].oNhap.focus();
+        return;
     }
-  });
-});
 
-validate();
+    thongBaoChung.textContent = "✓ Tất cả thông tin đều hợp lệ.";
+});
