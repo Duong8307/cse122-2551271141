@@ -1,39 +1,71 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hiệu ứng ảnh – Special For You</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Phòng thí nghiệm hiệu ứng ảnh tương tác sử dụng CSS3 Filter và SVG Filter.">
+    <title>Phòng thí nghiệm hiệu ứng ảnh</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <svg class="svg-filters" aria-hidden="true">
-    <filter id="wave-filter">
-      <feTurbulence type="turbulence" baseFrequency="0.015" numOctaves="2" seed="3" result="noise"></feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14"></feDisplacementMap>
-    </filter>
-  </svg>
-  <main class="showcase">
-    <figure class="photo-frame">
-      <img id="rose-image" src="images/hoahong.gif" alt="Bó hoa hồng dành tặng bạn">
-      <figcaption>Special For You</figcaption>
-    </figure>
-    <div class="effect-controls" id="effect-controls" aria-label="Chọn hiệu ứng ảnh">
-      <button type="button" data-effect="gray" class="active">Gray</button>
-      <button type="button" data-effect="xray">Xray</button>
-      <button type="button" data-effect="invert">Invert</button>
-      <button type="button" data-effect="fliph">FlipH</button>
-      <button type="button" data-effect="flipv">FlipV</button>
-      <button type="button" data-effect="glow">Glow</button>
-      <button type="button" data-effect="shadow">Shadow</button>
-      <button type="button" data-effect="bold-shadow">Bold Shadow</button>
-      <button type="button" data-effect="dropshadow">DropShadow</button>
-      <button type="button" data-effect="blur">Blur</button>
-      <button type="button" data-effect="wave">Wave</button>
-      <button type="button" data-effect="mask">Mask</button>
-      <button type="button" data-effect="alpha">Alpha</button>
-    </div>
-  </main>
+    <!-- Bộ lọc SVG dùng cho hiệu ứng Wave. -->
+    <svg class="bo-loc-svg" width="0" height="0" aria-hidden="true">
+        <defs>
+            <filter id="song" x="-15%" y="-15%" width="130%" height="130%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.045" numOctaves="2" seed="4" result="nhieu"/>
+                <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="bai-lam">
+        <figure class="khung-anh">
+            <img id="anh-hoa" src="images/hoahong.gif" alt="Hoa hồng" width="400" height="400">
+            <figcaption>Special For You</figcaption>
+        </figure>
+
+        <fieldset class="thanh-nut">
+            <legend class="an-truc-quan">Chọn hiệu ứng ảnh</legend>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="gray" checked>
+            <label for="gray">Gray</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="xray">
+            <label for="xray">Xray</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="invert">
+            <label for="invert">Invert</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="flip-h">
+            <label for="flip-h">FlipH</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="flip-v">
+            <label for="flip-v">FlipV</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="glow">
+            <label for="glow">Glow</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="shadow">
+            <label for="shadow">Shadow</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="bold-shadow">
+            <label for="bold-shadow">Bold Shadow</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="drop-shadow">
+            <label for="drop-shadow">DropShadow</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="blur">
+            <label for="blur">Blur</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="wave">
+            <label for="wave">Wave</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="mask">
+            <label for="mask">Mask</label>
+
+            <input class="an-truc-quan" type="radio" name="hieu-ung" id="alpha">
+            <label for="alpha">Alpha</label>
+        </fieldset>
+    </main>
 </body>
 </html>
