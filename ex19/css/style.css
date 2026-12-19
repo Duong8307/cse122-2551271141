@@ -1,103 +1,80 @@
 :root {
-  --color-page-bg: #ffffff;
-  --color-text: #171717;
-  --color-gold: #c9a227;
-  --color-gold-shadow: rgba(108, 84, 29, 0.4);
-  --color-border: #e07b00;
-  --color-highlight: #c62828;
-  --color-shadow: rgba(0, 0, 0, 0.13);
+    --bg-body: #ffffff;
+    --color-text: #222222;
+    --color-title: #c9a227;
+    --color-title-highlight: #fff4bd;
+    --color-border: #e07b00;
+    --color-strong: #c62828;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  padding: 24px;
-  background-color: var(--color-page-bg);
-  color: var(--color-text);
-  font: 1.2rem / 1.8 Georgia, "Times New Roman", serif;
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--bg-body);
+    color: var(--color-text);
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
 }
 
-.landmark-article {
-  width: min(100%, 1300px);
-  min-height: 540px;
-  display: grid;
-  grid-template-columns: minmax(0, 0.54fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "image title" "image text";
-  gap: 18px 34px;
-  margin: auto;
+.bai-viet {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    align-items: start;
 }
 
-.sand-dunes {
-  grid-area: image;
-  width: 100%;
-  height: 100%;
-  max-height: 540px;
-  border-radius: 14px;
-  box-shadow: 0 12px 24px var(--color-shadow);
-  object-fit: cover;
+.anh-mui-ne {
+    display: block;
+    width: 300px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
 }
 
 h1 {
-  grid-area: title;
-  align-self: start;
-  margin: 0;
-  color: var(--color-gold);
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.15;
-  text-shadow: 2px 3px 4px var(--color-gold-shadow);
+    margin: 0 0 12px;
+    color: var(--color-title);
+    font-size: 28px;
+    text-shadow:
+        1px 1px 0 var(--color-title-highlight),
+        2px 3px 4px rgba(95, 69, 18, 0.35);
 }
 
-.article-content {
-  grid-area: text;
-  padding: 24px 28px;
-  border: 2px dashed var(--color-border);
-  border-radius: 10px;
-}
-
-.article-content p {
-  margin: 0 0 22px;
-}
-
-.article-content p:last-child {
-  margin-bottom: 0;
-}
-
-.article-content strong {
-  color: var(--color-highlight);
-}
-
-@media (max-width: 650px) {
-  body {
+.khung-noi-dung {
     padding: 16px;
-  }
-
-  .sand-dunes {
-    height: 280px;
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .landmark-article {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    grid-template-areas: "image" "title" "text";
-    gap: 16px;
-  }
+    border: 2px dashed var(--color-border);
+    border-radius: 8px;
+    line-height: 1.65;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page-bg: #111827;
-    --color-text: #e2e8f0;
-    --color-gold: #facc15;
-    --color-border: #fb923c;
-    --color-highlight: #f87171;
-  }
+.khung-noi-dung p {
+    margin: 0;
+}
+
+.khung-noi-dung p + p {
+    margin-top: 12px;
+}
+
+.khung-noi-dung strong {
+    color: var(--color-strong);
+}
+
+@media (max-width: 640px) {
+    .bai-viet {
+        grid-template-columns: 1fr;
+    }
+
+    .anh-mui-ne {
+        max-width: 300px;
+        margin: 0 auto;
+    }
 }
