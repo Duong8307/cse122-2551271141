@@ -1,109 +1,85 @@
 :root {
-  --color-page-bg: #ffffff;
-  --color-text: #111111;
-  --color-heading: #c2185b;
-  --color-badge-bg: #ffc0cb;
-  --color-link: #0000ee;
+    --color-title: #C2185B;
+    --color-pink: #FFC0CB;
+    --color-link: #0000EE;
+    --color-text: #000000;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.khung-bai {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px;
+    font-family: Georgia, serif;
 }
 
-body {
-  margin: 0;
-  padding: 32px 16px;
-  background-color: var(--color-page-bg);
-  font-family: "Times New Roman", Times, Georgia, serif;
-  color: var(--color-text);
+.bo-cuc-2-cot {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
 }
 
-.company-page {
-  max-width: 780px;
-  margin: 0 auto;
+.cot-trai img {
+    width: 200px;
+    height: auto;
+    display: block;
+    margin: 5px auto 0;
 }
 
 h1 {
-  margin: 0 0 26px;
-  text-align: center;
-  color: var(--color-heading);
-  font-size: 28px;
-  font-weight: bold;
+    color: var(--color-title);
+    text-align: center;
 }
 
-.two-column-layout {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 28px;
-  align-items: start;
+.nhan-muc {
+    display: inline-block;
+    background-color: var(--color-pink);
+    color: var(--color-text);
+    font-weight: bold;
+    padding: 4px 10px;
+    font-size: 16px;
+    margin: 0 0 10px;
 }
 
-.media-column {
-  margin: 0;
-  text-align: center;
+.ds-vuong {
+    list-style-type: square;
+    line-height: 1.7;
+    padding-left: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
 }
 
-.media-column img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
+.ds-tron {
+    list-style-type: circle;
+    line-height: 1.7;
+    padding-left: 20px;
+    margin-top: 0;
 }
 
-.section-badge {
-  display: inline-block;
-  margin: 0 0 8px;
-  padding: 4px 12px;
-  background-color: var(--color-badge-bg);
-  color: var(--color-text);
-  font-size: 16px;
-  font-weight: bold;
+.ban-quyen {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--color-link);
+    text-decoration: underline;
 }
 
-ul {
-  margin: 6px 0 18px;
-  padding-left: 26px;
-  font-size: 16px;
-  line-height: 1.9;
+.ban-quyen p {
+    margin: 0;
 }
 
-.square-list {
-  list-style-type: square;
-}
+@media (max-width: 600px) {
+    .bo-cuc-2-cot {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
 
-.circle-list {
-  list-style-type: circle;
-}
+    .cot-trai img {
+        width: 130px;
+        margin: 10px auto;
+    }
 
-.copyright-bar {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 15.5px;
-}
-
-.copyright-bar a {
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-@media (max-width: 640px) {
-  .two-column-layout {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .media-column img {
-    max-width: 200px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page-bg: #111827;
-    --color-text: #e2e8f0;
-    --color-heading: #f472b6;
-    --color-badge-bg: #831843;
-    --color-link: #93c5fd;
-  }
+    h1 {
+        font-size: 23px;
+    }
 }
