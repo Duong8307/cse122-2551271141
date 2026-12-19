@@ -1,89 +1,80 @@
 :root {
-  --color-page-bg: #f2f2f2;
-  --color-screen-bg: #000000;
-  --color-card-bg: #ffffff;
-  --color-greeting: #c62828;
+    --bg-page: #f0f0f0;
+    --bg-clock: #000000;
+    --bg-card: #ffffff;
+    --color-greeting: #c62828;
+    --radius-card: 16px;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  padding: 0 0 80px;
-  background-color: var(--color-page-bg);
-  font-family: "Times New Roman", Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--bg-page);
 }
 
-.clock-page {
-  width: 100%;
+.khung-bai {
+    width: min(100%, 464px);
+    display: grid;
+    gap: 25px;
 }
 
-.clock-screen {
-  min-height: 425px;
-  padding: 60px 6.5%;
-  border-radius: 0 0 38px 38px;
-  background-color: var(--color-screen-bg);
+.dong-ho {
+    min-height: 105px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 40px));
+    justify-content: center;
+    align-items: center;
+    gap: 1px;
+    background: var(--bg-clock);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.24);
 }
 
-.clock-digits {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 14px;
+.dong-ho img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
 }
 
-.clock-digits img {
-  width: clamp(28px, 7vw, 90px);
-  height: 94px;
-  object-fit: contain;
+.dong-ho.an-hai-cham .hai-cham {
+    visibility: hidden;
 }
 
-.clock-greeting {
-  width: 88%;
-  min-height: 240px;
-  display: grid;
-  place-items: center;
-  margin: 115px auto 0;
-  padding: 28px;
-  border-radius: 38px;
-  background-color: var(--color-card-bg);
-  color: var(--color-greeting);
-  font: 700 clamp(2.5rem, 9vw, 8rem) / 1.1 "Times New Roman", serif;
-  text-align: center;
+.loi-chao {
+    min-height: 154px;
+    margin: 0;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--bg-card);
+    color: var(--color-greeting);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+    font: bold clamp(36px, 6vw, 50px)/1.2 Georgia, "Times New Roman", serif;
+    text-align: center;
 }
 
-@media (max-width: 600px) {
-  .clock-screen {
-    min-height: 220px;
-    padding: 32px 5%;
-    border-radius: 0 0 24px 24px;
-  }
+@media (max-width: 480px) {
+    .khung-bai {
+        gap: 16px;
+    }
 
-  .clock-digits {
-    gap: 4px;
-  }
+    .dong-ho {
+        min-height: 84px;
+        padding: 10px;
+    }
 
-  .clock-digits img {
-    width: clamp(20px, 8vw, 32px);
-    height: 52px;
-  }
-
-  .clock-greeting {
-    min-height: 150px;
-    margin-top: 60px;
-    border-radius: 24px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-page-bg: #0f172a;
-    --color-card-bg: #1e293b;
-    --color-greeting: #f87171;
-  }
+    .loi-chao {
+        min-height: 110px;
+        padding: 12px;
+    }
 }

@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đồng hồ số</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Đồng hồ số điện tử thời gian thực kèm lời chào tự động theo khung giờ trong ngày.">
+    <title>Đồng hồ số điện tử</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="clock-page">
-    <section class="clock-screen" role="timer" aria-label="Thời gian hiện tại">
-      <div class="clock-digits" id="clock-digits"></div>
-    </section>
-    <p class="clock-greeting" id="clock-greeting" aria-live="polite"></p>
-  </main>
+    <main class="khung-bai" aria-label="Đồng hồ điện tử">
+        <div class="dong-ho" id="dong-ho" role="timer" aria-label="00:00:00">
+            <img id="gio-chuc" src="images/00.gif" alt="Chữ số hàng chục giờ" width="16" height="21">
+            <img id="gio-don-vi" src="images/00.gif" alt="Chữ số hàng đơn vị giờ" width="16" height="21">
+            <img class="hai-cham" src="images/haicham.gif" alt="Dấu hai chấm" width="16" height="21">
+            <img id="phut-chuc" src="images/00.gif" alt="Chữ số hàng chục phút" width="16" height="21">
+            <img id="phut-don-vi" src="images/00.gif" alt="Chữ số hàng đơn vị phút" width="16" height="21">
+            <img class="hai-cham" src="images/haicham.gif" alt="Dấu hai chấm" width="16" height="21">
+            <img id="giay-chuc" src="images/00.gif" alt="Chữ số hàng chục giây" width="16" height="21">
+            <img id="giay-don-vi" src="images/00.gif" alt="Chữ số hàng đơn vị giây" width="16" height="21">
+        </div>
+        <p class="loi-chao" id="loi-chao" aria-live="polite"></p>
+    </main>
+    <script src="js/script.js" defer></script>
 </body>
 </html>

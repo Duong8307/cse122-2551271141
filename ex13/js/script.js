@@ -1,36 +1,57 @@
-const clockDisplay = document.querySelector("#clock-digits");
-const greetingDisplay = document.querySelector("#clock-greeting");
+const dongHo = document.getElementById("dong-ho");
+const loiChao = document.getElementById("loi-chao");
+const gioChuc = document.getElementById("gio-chuc");
+const gioDonVi = document.getElementById("gio-don-vi");
+const phutChuc = document.getElementById("phut-chuc");
+const phutDonVi = document.getElementById("phut-don-vi");
+const giayChuc = document.getElementById("giay-chuc");
+const giayDonVi = document.getElementById("giay-don-vi");
 
-function createDigitImage(value, label) {
-  const image = document.createElement("img");
-  image.src = `images/${String(value).padStart(2, "0")}.gif`;
-  image.alt = label;
-  return image;
-}
-
-function renderClock() {
-  const now = new Date();
-  const timeParts = [now.getHours(), now.getMinutes(), now.getSeconds()].map((value) =>
-    String(value).padStart(2, "0")
-  );
-
-  clockDisplay.replaceChildren();
-  timeParts.forEach((part, index) => {
-    for (const digit of part) {
-      clockDisplay.append(createDigitImage(digit, digit));
+const ganAnhSo = (img, chuSo) => {
+    const duongDanMoi = `images/0${chuSo}.gif`;
+    if (img.getAttribute("src") !== duongDanMoi) {
+        img.src = duongDanMoi;
+        img.alt = String(chuSo);
     }
-    if (index < timeParts.length - 1) {
-      const colon = document.createElement("img");
-      colon.src = "images/haicham.gif";
-      colon.alt = ":";
-      clockDisplay.append(colon);
+};
+
+const doiAnh = (so, anhChuc, anhDonVi) => {
+    const hangChuc = Math.floor(so / 10);
+    const hangDonVi = so % 10;
+
+    ganAnhSo(anhChuc, hangChuc);
+    ganAnhSo(anhDonVi, hangDonVi);
+};
+
+const capNhat = () => {
+    const bayGio = new Date();
+    const gio = bayGio.getHours();
+    const phut = bayGio.getMinutes();
+    const giay = bayGio.getSeconds();
+
+    doiAnh(gio, gioChuc, gioDonVi);
+    doiAnh(phut, phutChuc, phutDonVi);
+    doiAnh(giay, giayChuc, giayDonVi);
+
+    const dinhDang = (so) => String(so).padStart(2, "0");
+    dongHo.setAttribute("aria-label", `${dinhDang(gio)}:${dinhDang(phut)}:${dinhDang(giay)}`);
+
+    let cauChao;
+    if (gio < 12) {
+        cauChao = "Chào buổi sáng!";
+    } else if (gio < 18) {
+        cauChao = "Chào buổi chiều!";
+    } else {
+        cauChao = "Chào buổi tối!";
     }
-  });
 
-  const hour = now.getHours();
-  greetingDisplay.textContent =
-    hour < 12 ? "Chào buổi sáng!" : hour < 18 ? "Chào buổi chiều!" : "Chào buổi tối!";
-}
+    if (loiChao.textContent !== cauChao) {
+        loiChao.textContent = cauChao;
+    }
+};
 
-renderClock();
-window.setInterval(renderClock, 1000);
+capNhat();
+setInterval(capNhat, 1000);
+setInterval(() => {
+    dongHo.classList.toggle("an-hai-cham");
+}, 500);
