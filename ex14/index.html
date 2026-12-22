@@ -15,71 +15,37 @@
 
         <main>
             <p class="intro">
-                Việt Nam sở hữu nhiều kỳ quan thiên nhiên được thế giới công nhận - từ vịnh biển, hang động đến núi cao và miền sông nước.
+                Việt Nam sở hữu nhiều kỳ quan thiên nhiên được thế giới công nhận — từ vịnh biển, hang động đến núi cao và miền sông nước.
             </p>
 
-            <div class="wonders-grid">
-                <article class="card">
-                    <figure>
-                        <img src="images/1-vinh-ha-long.jpg" alt="Vịnh Hạ Long" width="1280" height="855">
-                        <figcaption class="card-content">
-                            <h2>1. Vịnh Hạ Long</h2>
-                            <p>Gần 2.000 đảo đá vôi, Di sản thiên nhiên thế giới, thuộc Quảng Ninh.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <article class="card">
-                    <figure>
-                        <img src="images/2-son-doong.jpg" alt="Hang Sơn Đoòng" width="768" height="1024">
-                        <figcaption class="card-content">
-                            <h2>2. Hang Sơn Đoòng</h2>
-                            <p>Hang động tự nhiên lớn nhất thế giới, thuộc Quảng Bình.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <article class="card">
-                    <figure>
-                        <img src="images/3-thac-ban-gioc.jpg" alt="Thác Bản Giốc" width="1280" height="960">
-                        <figcaption class="card-content">
-                            <h2>3. Thác Bản Giốc</h2>
-                            <p>Thác nước đẹp nhất Việt Nam, nằm ở Cao Bằng.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <article class="card">
-                    <figure>
-                        <img src="images/4-fansipan.jpg" alt="Fansipan" width="1280" height="854">
-                        <figcaption class="card-content">
-                            <h2>4. Fansipan</h2>
-                            <p>“Mái nhà Đông Dương”, cao 3.147 m, thuộc Lào Cai.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <article class="card">
-                    <figure>
-                        <img src="images/5-mekong.jpg" alt="Đồng bằng sông Cửu Long" width="1280" height="853">
-                        <figcaption class="card-content">
-                            <h2>5. Đồng bằng sông Cửu Long</h2>
-                            <p>Vựa lúa, miệt vườn sông nước trù phú miền Nam.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-
-                <article class="card">
-                    <figure>
-                        <img src="images/6-phong-nha.jpg" alt="Động Phong Nha" width="1280" height="763">
-                        <figcaption class="card-content">
-                            <h2>6. Động Phong Nha</h2>
-                            <p>Hệ thống hang động kỳ vĩ, Di sản thiên nhiên thế giới.</p>
-                        </figcaption>
-                    </figure>
-                </article>
-            </div>
+            <div class="wonders-grid" id="wonders-grid"></div>
         </main>
     </div>
+
+    <template id="mau-ky-quan">
+        <article class="card" tabindex="0" role="button">
+            <figure>
+                <img src="" alt="" loading="lazy">
+                <figcaption class="card-content">
+                    <h2></h2>
+                    <p></p>
+                </figcaption>
+            </figure>
+        </article>
+    </template>
+
+    <div class="modal" id="modal-chi-tiet" role="dialog" aria-modal="true" aria-labelledby="modal-tieu-de" hidden>
+        <div class="modal-hop">
+            <button type="button" class="nut-dong" id="nut-dong" aria-label="Đóng chi tiết">&times;</button>
+            <img id="modal-anh" src="" alt="">
+            <div class="modal-noi-dung">
+                <h2 id="modal-tieu-de"></h2>
+                <p class="modal-vi-tri" id="modal-vi-tri"></p>
+                <p class="modal-mo-ta" id="modal-mo-ta"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js" defer></script>
 </body>
 </html>
